@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soudou-baaba.com.bf/sitemap.xml

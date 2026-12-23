@@ -1,0 +1,100 @@
+RAPPORT — PRÉPARATION DU SITE SOUDOU BAABA POUR VERCEL
+Date : 23 décembre 2026
+
+ÉTAT GÉNÉRAL
+FAIT — Projet préparé pour un déploiement statique sur Vercel. Le build et le prérendu des cinq pages réussissent. Le dossier publié est dist/client.
+NON TESTÉ — Aucun déploiement Vercel n’a été effectué et le domaine soudou-baaba.com.bf n’est pas vérifié depuis le tableau de bord.
+FAIT — Aucun déploiement Vercel, merge ou changement DNS n’a été réalisé. Le push Git demandé est consigné dans la section Git ci-dessous.
+
+CONFIGURATION VERCEL
+FAIT — vercel.json sélectionne le preset Vercel « Other » (framework:null), fixe la commande de build à « npm run build », le dossier de sortie à « dist/client » et trailingSlash à false pour garder les URL sans slash final.
+FAIT — TanStack Start conserve le prérendu des cinq routes publiques. nitro:false reste activé : aucune fonction serveur ni API visiteur n’est utilisée par ces pages.
+FAIT — TanStack produit aussi dist/server pendant son build de prérendu. Ce dossier ne fait pas partie du dossier de sortie Vercel et ne doit pas être configuré comme sortie de déploiement.
+FAIT — Le preset « Other » empêche la détection automatique d’un adaptateur TanStack/Nitro pour ces fichiers pré-rendus statiques. Aucun preset Vercel côté Nitro ni règle de réécriture manuelle n’est nécessaire. Les routes sont présentes sous forme de fichiers index.html dans dist/client.
+NON TESTÉ — Le comportement HTTP exact des routes sur une URL de déploiement Vercel, notamment l’actualisation directe. Le test local décrit ci-dessous utilise Python et ne reproduit pas le routage Vercel.
+FAIT — Aucune redirection de domaine n’est préconfigurée avant que le domaine personnalisé soit associé au projet. Cela évite une redirection vers un nom qui ne pointerait pas encore vers ce projet.
+
+COMMANDE ET DOSSIER DE SORTIE
+Commande : npm run build
+Dossier de sortie Vercel : dist/client
+Pages pré-rendues : /, /actualites, /a-propos, /tarifs, /contact
+
+RÉFÉRENCEMENT PAR PAGE
+Les cinq fichiers HTML générés contiennent un title et une description distincts, leur canonical propre, les balises Open Graph et Twitter vérifiées, un seul H1, lang="fr" et du contenu de page dans le HTML initial. Les pages publiques sont indexables.
+
+FAIT — Accueil (/)
+Title : Soudou Baaba à Bobo-Dioulasso — Agence de voyage Hajj & Omra
+Canonical : https://soudou-baaba.com.bf/
+
+FAIT — Galerie (/actualites)
+Title : Galerie — Soudou Baaba à Bobo-Dioulasso
+Canonical : https://soudou-baaba.com.bf/actualites
+
+FAIT — À propos (/a-propos)
+Title : À propos de Soudou Baaba à Bobo-Dioulasso — Agence de pèlerinage
+Canonical : https://soudou-baaba.com.bf/a-propos
+
+FAIT — Tarifs (/tarifs)
+Title : Tarifs Hajj et Omra à Bobo-Dioulasso | Soudou Baaba
+Canonical : https://soudou-baaba.com.bf/tarifs
+
+FAIT — Contact (/contact)
+Title : Contact Soudou Baaba à Bobo-Dioulasso — Hajj et Omra
+Canonical : https://soudou-baaba.com.bf/contact
+
+SEO ET CONTENU COMMUN
+FAIT — public/sitemap.xml contient les cinq URL HTTPS canoniques de soudou-baaba.com.bf.
+FAIT — public/robots.txt autorise l’exploration et référence https://soudou-baaba.com.bf/sitemap.xml.
+FAIT — Aucun noindex n’est présent sur les cinq pages publiques. Le document public/404.html reste explicitement noindex.
+FAIT — Le JSON-LD Organization du site contient le nom, l’URL, la description et l’adresse déjà fournie : Place de la femme, Bobo-Dioulasso, BF.
+FAIT — Favicon SVG et image de partage JPEG présents dans la sortie.
+FAIT — Les chemins de fichiers des ressources référencées par les HTML contrôlés existent dans dist/client. Aucune référence à soudou-baaba.vercel.app n’a été trouvée dans src, public, dist/client ou vercel.json.
+FAIT — Les liens de téléphone, e-mail et WhatsApp existants sont conservés. Aucun formulaire ni traitement serveur n’a été ajouté.
+
+MODIFICATIONS EFFECTUÉES
+- vercel.json ajouté pour rendre explicites la commande de build et la sortie dist/client.
+- public/.htaccess supprimé : ces directives Apache ne sont pas utilisées par Vercel. La version de dist/client a été régénérée sans ce fichier.
+- Aucune modification des textes visibles, du design, des images ou des coordonnées n’a été faite dans cette préparation Vercel.
+- package.json et package-lock.json ont été vérifiés. « npm install » a terminé sans erreur (« up to date ») et a signalé zéro vulnérabilité.
+
+FICHIERS SUPPRIMÉS
+FAIT — public/.htaccess supprimé, car les redirections et en-têtes Apache ne sont pas un mécanisme de déploiement Vercel. L’association et la redirection des domaines se feront dans Vercel après leur ajout.
+FAIT — Aucun autre fichier source n’a été supprimé pour cette préparation.
+
+TESTS ET RÉSULTATS
+FAIT — npm install : terminé, 419 paquets audités, zéro vulnérabilité signalée.
+FAIT — npm run build : code de sortie 0, compilation client et serveur de prérendu réussie, cinq pages prérendues.
+FAIT — Inspection des cinq HTML générés : title, description, canonical, H1 unique, Open Graph, Twitter Cards, langue française, indexabilité et contenu initial vérifiés.
+FAIT — Inspection des chemins d’assets référencés dans le HTML : aucun asset manquant détecté.
+FAIT — Cibles locales des liens internes absolus des HTML vérifiées : aucun fichier cible manquant.
+FAIT — Serveur statique local Python : accueil, cinq routes, sitemap, robots.txt, favicon, image de partage et feuille CSS testés en HTTP avec réponse 200 ; une route inconnue a répondu 404.
+À NOTER — Le serveur Python redirige les routes de répertoire sans slash vers leur variante avec slash. Il ne représente pas le routage de Vercel et ne prouve pas le comportement d’une URL déployée.
+NON TESTÉ — Déploiement réel, actualisation de routes sur Vercel, redirections de domaines, certificat TLS, DNS, menu mobile dans un navigateur et mesures Core Web Vitals.
+
+AVERTISSEMENTS ET ERREURS RESTANTES
+FAIT — Aucun échec de build restant.
+AVERTISSEMENT NON BLOQUANT — Vite répète que vite-tsconfig-paths est détecté et que Vite sait désormais résoudre les chemins tsconfig nativement. Ce plugin est inclus par @lovable.dev/vite-tanstack-config ; il n’a pas été retiré pour éviter de modifier les plugins fournis par cette configuration.
+NON TESTÉ — Le chargement externe des polices Google Fonts et les performances mesurées sur le réseau de production.
+
+GIT ET GITHUB
+FAIT — Le dossier de travail initial n’a pas de .git. Le clone V1 correspondant a été identifié dans C:\Users\PC HP\Desktop\Pushing\v1.
+FAIT — Branche du clone : main. Remote origin : https://github.com/faride33tra/v1.git. L’arbre de travail était propre avant transfert.
+FAIT — Les modifications testées ont été transférées et poussées vers origin/main. Après push, main et origin/main pointaient sur le même commit et l’arbre était propre.
+FAIT — Aucun remote n’a été remplacé et aucun historique publié n’a été réécrit.
+
+ÉTAPES RESTANTES DANS VERCEL
+1. Ouvrir le projet Vercel connecté au dépôt V1 et importer ou synchroniser les changements depuis le clone Git réel.
+2. Vérifier dans les paramètres de build que la commande est « npm run build » et que la sortie est « dist/client » (valeurs déjà consignées dans vercel.json).
+3. Lancer un déploiement de prévisualisation, puis ouvrir et actualiser les cinq URL sans slash final. Vérifier aussi les assets et la page 404.
+4. Après validation, déployer sur la production depuis la branche configurée dans le projet.
+
+ÉTAPES POUR LE DOMAINE soudou-baaba.com.bf
+1. Dans Settings > Domains du projet Vercel, ajouter soudou-baaba.com.bf.
+2. Copier les enregistrements DNS exacts recommandés par Vercel dans le gestionnaire DNS du domaine, puis attendre et vérifier l’état de configuration dans Vercel. Ne pas réutiliser des IP ou cibles supposées.
+3. Ajouter www.soudou-baaba.com.bf si cette variante doit aussi fonctionner, puis configurer dans Settings > Domains sa redirection vers soudou-baaba.com.bf. Garder l’apex sans www comme domaine principal conformément au besoin du site.
+4. Vérifier le certificat HTTPS émis par Vercel et tester les variantes HTTP/HTTPS et www/apex. Le tableau de bord indique les enregistrements et le statut du domaine.
+
+Références de procédure :
+- Configuration vercel.json et outputDirectory : https://vercel.com/docs/project-configuration/vercel-json
+- Ajout et configuration du domaine : https://vercel.com/docs/domains/working-with-domains/add-a-domain
+- Redirections entre domaines dans Vercel : https://vercel.com/docs/domains/working-with-domains/deploying-and-redirecting
