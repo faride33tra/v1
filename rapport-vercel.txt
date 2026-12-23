@@ -5,6 +5,7 @@ Date : 23 décembre 2026
 FAIT — Projet préparé pour un déploiement statique sur Vercel. Le build et le prérendu des cinq pages réussissent. Le dossier publié est dist/client.
 NON TESTÉ — Aucun déploiement Vercel n’a été effectué et le domaine soudou-baaba.com.bf n’est pas vérifié depuis le tableau de bord.
 FAIT — Aucun déploiement Vercel, merge ou changement DNS n’a été réalisé. Le push Git demandé est consigné dans la section Git ci-dessous.
+FAIT — Le blocage de sécurité Vercel CVE-2026-102989 est corrigé dans les dépendances et le lockfile; aucun contournement DANGEROUSLY_DEPLOY_VULNERABLE_TANSTACK_START_XSS n’a été utilisé.
 
 CONFIGURATION VERCEL
 FAIT — vercel.json sélectionne le preset Vercel « Other » (framework:null), fixe la commande de build à « npm run build », le dossier de sortie à « dist/client » et trailingSlash à false pour garder les URL sans slash final.
@@ -55,15 +56,17 @@ MODIFICATIONS EFFECTUÉES
 - vercel.json ajouté pour rendre explicites la commande de build et la sortie dist/client.
 - public/.htaccess supprimé : ces directives Apache ne sont pas utilisées par Vercel. La version de dist/client a été régénérée sans ce fichier.
 - Aucune modification des textes visibles, du design, des images ou des coordonnées n’a été faite dans cette préparation Vercel.
-- package.json et package-lock.json ont été vérifiés. « npm install » a terminé sans erreur (« up to date ») et a signalé zéro vulnérabilité.
+- package.json relève @tanstack/react-start à ^1.168.60; package-lock.json résout @tanstack/react-start@1.170.3 et @tanstack/start-server-core@1.170.1, tous deux postérieurs aux versions corrigées de l’avis.
 
 FICHIERS SUPPRIMÉS
 FAIT — public/.htaccess supprimé, car les redirections et en-têtes Apache ne sont pas un mécanisme de déploiement Vercel. L’association et la redirection des domaines se feront dans Vercel après leur ajout.
 FAIT — Aucun autre fichier source n’a été supprimé pour cette préparation.
 
 TESTS ET RÉSULTATS
-FAIT — npm install : terminé, 419 paquets audités, zéro vulnérabilité signalée.
-FAIT — npm run build : code de sortie 0, compilation client et serveur de prérendu réussie, cinq pages prérendues.
+FAIT — npm install --package-lock-only : lockfile régénéré avec les versions TanStack corrigées.
+FAIT — npm ci --no-audit --no-fund : 417 paquets installés depuis le lockfile mis à jour.
+FAIT — npm ls : @tanstack/react-start@1.170.3 et @tanstack/start-server-core@1.170.1 présents dans l’arbre installé.
+FAIT — npm run build après npm ci : compilation client et serveur de prérendu réussie, cinq pages prérendues.
 FAIT — Inspection des cinq HTML générés : title, description, canonical, H1 unique, Open Graph, Twitter Cards, langue française, indexabilité et contenu initial vérifiés.
 FAIT — Inspection des chemins d’assets référencés dans le HTML : aucun asset manquant détecté.
 FAIT — Cibles locales des liens internes absolus des HTML vérifiées : aucun fichier cible manquant.
@@ -73,13 +76,14 @@ NON TESTÉ — Déploiement réel, actualisation de routes sur Vercel, redirecti
 
 AVERTISSEMENTS ET ERREURS RESTANTES
 FAIT — Aucun échec de build restant.
+AVERTISSEMENT NON BLOQUANT — Vercel a signalé un ancien paramètre npm « cache-dir » et des avertissements de dépréciation pour tsconfck et Recharts. Ils n’étaient pas la cause du blocage de sécurité.
 AVERTISSEMENT NON BLOQUANT — Vite répète que vite-tsconfig-paths est détecté et que Vite sait désormais résoudre les chemins tsconfig nativement. Ce plugin est inclus par @lovable.dev/vite-tanstack-config ; il n’a pas été retiré pour éviter de modifier les plugins fournis par cette configuration.
 NON TESTÉ — Le chargement externe des polices Google Fonts et les performances mesurées sur le réseau de production.
 
 GIT ET GITHUB
 FAIT — Le dossier de travail initial n’a pas de .git. Le clone V1 correspondant a été identifié dans C:\Users\PC HP\Desktop\Pushing\v1.
 FAIT — Branche du clone : main. Remote origin : https://github.com/faride33tra/v1.git. L’arbre de travail était propre avant transfert.
-FAIT — Le projet complet a été poussé vers le dépôt demandé faride33tra/v1, branche main, commit 4612a8e. Après push, main et origin/main pointaient sur le même commit et l’arbre était propre.
+FAIT — Le projet complet et la correction CVE ont été poussés vers le dépôt demandé faride33tra/v1, branche main. Après le dernier push, main et origin/main étaient synchronisées et l’arbre était propre.
 FAIT — Aucun remote n’a été remplacé et aucun historique publié n’a été réécrit.
 INFORMATION — Avant la correction du dépôt cible, deux commits (91f233b et b353b1e) ont été poussés par erreur vers faride33tra/mecca-journeys-pro. Ils y sont toujours présents; aucun revert ni réécriture de cet historique n’a été effectué.
 
@@ -96,6 +100,8 @@ INFORMATION — Avant la correction du dépôt cible, deux commits (91f233b et b
 4. Vérifier le certificat HTTPS émis par Vercel et tester les variantes HTTP/HTTPS et www/apex. Le tableau de bord indique les enregistrements et le statut du domaine.
 
 Références de procédure :
+- Avis TanStack CVE-2026-102989 : https://github.com/TanStack/router/security/advisories/GHSA-qx66-fv34-fjm8
+- Versions corrigées TanStack Start : https://tanstack.com/blog/tanstack-start-security-update-cve-2026-102989
 - Configuration vercel.json et outputDirectory : https://vercel.com/docs/project-configuration/vercel-json
 - Ajout et configuration du domaine : https://vercel.com/docs/domains/working-with-domains/add-a-domain
 - Redirections entre domaines dans Vercel : https://vercel.com/docs/domains/working-with-domains/deploying-and-redirecting
