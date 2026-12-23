@@ -79,8 +79,9 @@ NON TESTÉ — Le chargement externe des polices Google Fonts et les performance
 GIT ET GITHUB
 FAIT — Le dossier de travail initial n’a pas de .git. Le clone V1 correspondant a été identifié dans C:\Users\PC HP\Desktop\Pushing\v1.
 FAIT — Branche du clone : main. Remote origin : https://github.com/faride33tra/v1.git. L’arbre de travail était propre avant transfert.
-FAIT — Les modifications testées ont été transférées et poussées vers origin/main. Après push, main et origin/main pointaient sur le même commit et l’arbre était propre.
+FAIT — Le projet complet a été poussé vers le dépôt demandé faride33tra/v1, branche main, commit 4612a8e. Après push, main et origin/main pointaient sur le même commit et l’arbre était propre.
 FAIT — Aucun remote n’a été remplacé et aucun historique publié n’a été réécrit.
+INFORMATION — Avant la correction du dépôt cible, deux commits (91f233b et b353b1e) ont été poussés par erreur vers faride33tra/mecca-journeys-pro. Ils y sont toujours présents; aucun revert ni réécriture de cet historique n’a été effectué.
 
 ÉTAPES RESTANTES DANS VERCEL
 1. Ouvrir le projet Vercel connecté au dépôt V1 et importer ou synchroniser les changements depuis le clone Git réel.
